@@ -1,0 +1,16 @@
+﻿services:
+  vite-build-container:
+    build:
+      context: .
+      dockerfile: docker/node-web/Dockerfile
+    command: ["npm", "run", "build"]
+    volumes:
+      - .:/app
+      - vite-node-modules-volume:/app/node_modules
+      - public-volume:/app/public
+    restart: "no"
+    networks:
+      - data-network
+
+volumes:
+  vite-node-modules-volume:

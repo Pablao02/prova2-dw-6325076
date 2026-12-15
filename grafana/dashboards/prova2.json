@@ -1,0 +1,37 @@
+{
+  "title": "Monitoramento - Plataforma Academica",
+  "uid": "prova2-academico",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Requisicoes HTTP por segundo",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "targets": [
+        {"expr": "rate(http_requests_total[5m])", "legendFormat": "{{method}}"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Cache HIT e MISS",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [
+        {"expr": "cache_hits_total", "legendFormat": "HIT"},
+        {"expr": "cache_misses_total", "legendFormat": "MISS"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Jobs enviados",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 8},
+      "targets": [
+        {"expr": "jobs_dispatched_total", "legendFormat": "{{queue}}"}
+      ]
+    }
+  ]
+}
