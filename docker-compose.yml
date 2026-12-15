@@ -251,7 +251,7 @@
     depends_on:
       postgres-container:
         condition: service_healthy
-    restart: unless-stopped
+    restart: "no"
     networks:
       - data-network
 networks:
@@ -268,4 +268,5 @@ volumes:
   redis_data:
   prometheus_data:
   grafana_data:
+
 
