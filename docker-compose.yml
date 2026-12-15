@@ -1,4 +1,4 @@
-services:
+﻿services:
   # API WEB
   nodeweb-container:
     build:
@@ -151,7 +151,7 @@ services:
     networks:
       - data-network
 
-  # WORKER - PERSISTÃƒÅ NCIA DE MENSAGENS
+  # WORKER - PERSISTÃƒÆ’Ã…Â NCIA DE MENSAGENS
   worker-messages-container:
     build:
       context: .
@@ -178,7 +178,7 @@ services:
     networks:
       - data-network
 
-  # WORKER - SINCRONIZAÃƒâ€¡ÃƒÆ’O ELASTICSEARCH
+  # WORKER - SINCRONIZAÃƒÆ’Ã¢â‚¬Â¡ÃƒÆ’Ã†â€™O ELASTICSEARCH
   worker-elastic-container:
     build:
       context: .
@@ -203,6 +203,57 @@ services:
     networks:
       - data-network
 
+  # WEBSOCKET - CHAT EM TEMPO REAL
+  websocket-container:
+    build:
+      context: .
+      dockerfile: docker/node-web/Dockerfile
+    command: ["npm", "run", "websocket"]
+    env_file:
+      - .env
+      - .env.docker
+    environment:
+      POSTGRES_HOST: postgres-container
+      POSTGRES_PORT: 5432
+      RABBITMQ_URL: amqp://rabbitmq-container:5672
+      WEBSOCKET_PORT: 3001
+      FRONTEND_ORIGIN: http://localhost:8081
+    ports:
+      - "3001:3001"
+    volumes:
+      - .:/app
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      postgres-container:
+        condition: service_healthy
+      rabbitmq-container:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - edge-network
+      - data-network
+
+  # MCP - FERRAMENTAS DE INTEGRACAO
+  mcp-container:
+    build:
+      context: .
+      dockerfile: docker/node-web/Dockerfile
+    command: ["npm", "run", "mcp"]
+    env_file:
+      - .env
+      - .env.docker
+    environment:
+      POSTGRES_HOST: postgres-container
+      POSTGRES_PORT: 5432
+    volumes:
+      - .:/app
+      - nodemodules-volume:/app/node_modules
+    depends_on:
+      postgres-container:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - data-network
 networks:
   edge-network:
     driver: bridge
@@ -217,3 +268,4 @@ volumes:
   redis_data:
   prometheus_data:
   grafana_data:
+
